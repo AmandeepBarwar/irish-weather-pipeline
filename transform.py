@@ -2,57 +2,51 @@ import json
 import pandas as pd
 from pathlib import Path
 
+def run_transform():
+    files = Path('data/raw').glob('*.json')
 
-files = Path('data/raw').glob('*.json')
+    all_dfs = []
 
-all_dfs = []
+    for file in files:
+        city = file.stem.split('_')[0]
+        extracted_on = file.stem.split('_')[1]
 
-for file in files:
-    city = file.stem.split('_')[0]
-    extracted_on = file.stem.split('_')[1]
-
-    with open (file) as f:
-        daata = json.load(f)
-
-
-    df_ = pd.DataFrame(daata['daily'])
-    df_["city"] = city
-    df_["extracted_on"] = extracted_on
-
-    all_dfs.append(df_)
-
-weather = pd.concat(all_dfs, ignore_index=True)
-print(weather.shape)
-print(weather[['city', 'time', 'extracted_on']].head(20))
+        with open (file) as f:
+            daata = json.load(f)
 
 
-# data cleaning
+        df_ = pd.DataFrame(daata['daily'])
+        df_["city"] = city
+        df_["extracted_on"] = extracted_on
 
-weather = weather.rename(columns = {
-    "time": "date",
-    "temperature_2m_max": "temp_max",
-    "temperature_2m_min": "temp_min",
-    "rain_sum": "rain_mm",
-})
+        all_dfs.append(df_)
 
-weather['date'] = pd.to_datetime(weather['date'])
-weather['rain_mm'] = weather['rain_mm'].fillna(weather['precipitation_sum'])
-weather['extracted_on'] = pd.to_datetime(weather['extracted_on'])
+    weather = pd.concat(all_dfs, ignore_index=True)
 
-weather = weather[["city", "date", "temp_max", "temp_min", "rain_mm", "extracted_on"]]
+    # data cleaning
 
-weather['city'] = weather['city'].str.title()
-print(weather.columns)
+    weather = weather.rename(columns = {
+        "time": "date",
+        "temperature_2m_max": "temp_max",
+        "temperature_2m_min": "temp_min",
+        "rain_sum": "rain_mm",
+    })
 
-# Removing Duplicates
+    weather['date'] = pd.to_datetime(weather['date'])
+    weather['rain_mm'] = weather['rain_mm'].fillna(weather['precipitation_sum'])
+    weather['extracted_on'] = pd.to_datetime(weather['extracted_on'])
 
-print('Duplicates Before: ', weather.duplicated(subset=["city", "date"]).sum())
+    weather = weather[["city", "date", "temp_max", "temp_min", "rain_mm", "extracted_on"]]
+
+    weather['city'] = weather['city'].str.title()
+
+    # Removing Duplicates
+
+    weather = weather.sort_values('extracted_on')
+    weather = weather.drop_duplicates(subset = ['city', 'date'], keep = 'last')
+    weather = weather.sort_values(['city', 'date'])
+    return weather
 
 
-weather = weather.sort_values('extracted_on')
-weather = weather.drop_duplicates(subset = ['city', 'date'], keep = 'last')
-weather = weather.sort_values(['city', 'date'])
-
-print('Duplicates After: ', weather.duplicated(subset = ('city', 'date'), keep = 'last').sum())
-print("Cleaned Rows: ", len(weather))
-print(weather[weather['city'] =='Cork'])
+if __name__ == "__main__":
+    print(run_transform())
