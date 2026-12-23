@@ -1,0 +1,48 @@
+[0m18:10:11.486780 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000027C7AA19B20>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000027C7DAD53A0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000027C7DA65280>]}
+
+
+============================== 18:10:11.493000 | bf96b502-130a-4cc7-bf39-369ab6a25f66 ==============================
+[0m18:10:11.493000 [info ] [MainThread]: Running with dbt=1.13.0-b1
+[0m18:10:11.493000 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'maximum_seed_size_mib': '1', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'None', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': 'C:\\Users\\amand\\.dbt', 'indirect_selection': 'eager', 'hints_enabled': 'True', 'invocation_command': 'dbt init weather_dbt', 'use_experimental_parser': 'False', 'use_colors': 'True', 'log_path': 'logs'}
+[0m18:10:11.494047 [debug] [MainThread]: Tracking: tracking
+[0m18:10:11.512135 [info ] [MainThread]: Creating dbt configuration folder at C:\Users\amand\.dbt
+[0m18:10:11.513952 [debug] [MainThread]: Starter project path: D:\Irish Weather Pipeline\venv\Lib\site-packages\dbt\include\starter_project
+[0m18:10:11.526510 [info ] [MainThread]: Setting up your profile.
+[0m18:10:26.671079 [error] [MainThread]: [[31mERROR[0m]: Encountered an error:
+list index out of range
+[0m18:10:26.673205 [error] [MainThread]: Traceback (most recent call last):
+  File "D:\Irish Weather Pipeline\venv\Lib\site-packages\dbt\cli\requires.py", line 211, in wrapper
+    result, success = func(*args, **kwargs)
+                      ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Irish Weather Pipeline\venv\Lib\site-packages\dbt\cli\requires.py", line 157, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Irish Weather Pipeline\venv\Lib\site-packages\dbt\cli\main.py", line 505, in init
+    results = task.run()
+              ^^^^^^^^^^
+  File "D:\Irish Weather Pipeline\venv\Lib\site-packages\dbt\task\init.py", line 363, in run
+    self.setup_profile(profile_name)
+  File "D:\Irish Weather Pipeline\venv\Lib\site-packages\dbt\task\init.py", line 264, in setup_profile
+    adapter = self.ask_for_adapter_choice()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Irish Weather Pipeline\venv\Lib\site-packages\dbt\task\init.py", line 246, in ask_for_adapter_choice
+    return available_adapters[numeric_choice - 1]
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+IndexError: list index out of range
+
+[0m18:10:26.675205 [debug] [MainThread]: Command `dbt init` failed at 18:10:26.675205 after 15.34 seconds
+[0m18:10:26.675205 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000027C7DE6C2C0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000027C7F86F2F0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000027C7DBFD460>]}
+[0m18:10:26.676206 [debug] [MainThread]: Flushing usage events
+[0m18:10:27.374879 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m18:10:31.660208 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000190D727AAB0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000190D901FD10>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000190D99A3380>]}
+
+
+============================== 18:10:31.665761 | 2c8c3ec3-afd3-45b9-ada4-93a4cfee3165 ==============================
+[0m18:10:31.665761 [info ] [MainThread]: Running with dbt=1.13.0-b1
+[0m18:10:31.666789 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'maximum_seed_size_mib': '1', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'static_parser': 'True', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'empty': 'None', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'profiles_dir': 'C:\\Users\\amand\\.dbt', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'indirect_selection': 'eager', 'hints_enabled': 'True', 'invocation_command': 'dbt init weather_dbt', 'use_experimental_parser': 'False', 'use_colors': 'True', 'log_path': 'logs'}
+[0m18:10:31.666789 [debug] [MainThread]: Tracking: tracking
+[0m18:10:31.684010 [info ] [MainThread]: A project called weather_dbt already exists here.
+[0m18:10:31.685382 [debug] [MainThread]: Command `dbt init` succeeded at 18:10:31.685382 after 0.17 seconds
+[0m18:10:31.685382 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000190D79DFAD0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000190D79DF860>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000190D8EE0980>]}
+[0m18:10:31.685382 [debug] [MainThread]: Flushing usage events
+[0m18:10:32.307136 [debug] [MainThread]: An error was encountered while trying to flush usage events
