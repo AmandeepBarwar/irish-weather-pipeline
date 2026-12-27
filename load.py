@@ -36,7 +36,7 @@ ON CONFLICT (city, date) DO UPDATE SET
 
 def get_connection():
     return psycopg.connect(
-        host="localhost",
+        host=os.getenv("POSTGRES_HOST", "localhost"),
         port=os.getenv("POSTGRES_PORT"),
         dbname=os.getenv("POSTGRES_DB"),
         user=os.getenv("POSTGRES_USER"),
