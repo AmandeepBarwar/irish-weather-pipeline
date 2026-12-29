@@ -2,3 +2,9 @@ venv/
 data/
 __pycache__/
 .env
+.vscode/
+logs/
+weather_dbt/target/
+weather_dbt/logs/
+weather_dbt/.user.yml
+.streamlit/secrets.toml
